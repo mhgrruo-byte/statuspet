@@ -9,7 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o project.zip -d proj
+        with:
+          fetch-depth: 0
+      - name: Unzip the newest uploaded project
+        run: |
+          f="$(git log -1 --name-only --pretty=format: -- '*.zip' | grep . | head -1)"
+          echo "Building from: $f"
+          unzip -o "$f" -d proj
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
